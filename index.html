@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OS Exam Reviewer — Active Recall</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("os-reviewer-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var isDark = saved ? saved === "dark" : prefersDark;
+        document.documentElement.classList.toggle("dark", isDark);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./dist/output.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased transition-colors duration-200 selection:bg-indigo-100 selection:text-indigo-900 dark:bg-[#0f172a] dark:text-slate-100 dark:selection:bg-indigo-900/60 dark:selection:text-indigo-100">
+
+  <!-- ==================== PERSISTENT TOP NAV ==================== -->
+  <nav class="sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur transition-colors duration-200 dark:border-slate-800 dark:bg-[#0f172a]/90">
+    <div class="mx-auto flex max-w-3xl items-center justify-between gap-3 px-3 py-2 sm:px-6">
+      <button id="nav-home-btn" type="button" class="inline-flex min-h-[48px] items-center gap-2.5 rounded-xl px-2 text-left text-sm font-extrabold tracking-tight text-slate-900 transition hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-slate-100 dark:hover:bg-slate-800 sm:text-base">
+        <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-600 text-xs font-black text-white shadow-sm">
+          OS
+        </span>
+        <span class="truncate">OS Reviewer</span>
+      </button>
+
+      <button
+        id="theme-toggle"
+        type="button"
+        aria-label="Toggle dark mode"
+        aria-pressed="false"
+        class="inline-flex min-h-[48px] min-w-[48px] items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-slate-700 dark:bg-[#1e293b] dark:text-slate-200 dark:hover:bg-slate-700"
+      >
+        <svg id="theme-icon-moon" class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+        </svg>
+        <svg id="theme-icon-sun" class="hidden h-4 w-4 shrink-0 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+        <span id="theme-toggle-label" class="hidden sm:inline">Dark</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mx-auto flex min-h-[calc(100vh-65px)] max-w-3xl flex-col px-3 py-5 sm:px-6 sm:py-8">
+
+    <!-- ==================== START SCREEN ==================== -->
+    <main id="start-screen" class="my-auto flex flex-col gap-5 animate-card-enter">
+      <header class="text-center">
+        <div class="mx-auto mb-3 inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3.5 py-1 text-xs font-semibold tracking-wide text-indigo-700 dark:border-indigo-800/80 dark:bg-indigo-950/60 dark:text-indigo-300">
+          <span class="h-2 w-2 rounded-full bg-indigo-600 dark:bg-indigo-400"></span>
+          ACTIVE-RECALL EXAM REVIEWER
+        </div>
+        <h1 class="text-fluid-hero font-extrabold tracking-tight text-slate-900 dark:text-slate-50">
+          Operating Systems Mastery
+        </h1>
+        <p class="text-fluid-body mx-auto mt-2.5 max-w-xl text-slate-600 dark:text-slate-300">
+          Choose a focused test format or full exam across <span class="font-semibold text-slate-800 dark:text-slate-100">Storage Management</span> and <span class="font-semibold text-slate-800 dark:text-slate-100">Security &amp; Virtualization</span>.
+        </p>
+      </header>
+
+      <!-- Module Filter -->
+      <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-[#1e293b] sm:p-5">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div class="min-w-0">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Module Scope</h2>
+            <p id="scope-summary" class="mt-0.5 text-sm font-medium text-slate-700 dark:text-slate-200">
+              45 questions selected (15 MC, 15 T/F, 15 ID)
+            </p>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5 rounded-xl bg-slate-100 p-1.5 text-xs font-semibold dark:bg-slate-900/70 sm:text-sm" role="group" aria-label="Module Filter">
+            <button type="button" data-filter="all" class="module-filter-btn min-h-[48px] rounded-lg bg-white px-2.5 py-2 text-indigo-700 shadow-sm transition dark:bg-[#1e293b] dark:text-indigo-300 sm:px-3">
+              All
+            </button>
+            <button type="button" data-filter="Storage Management" class="module-filter-btn min-h-[48px] rounded-lg px-2.5 py-2 text-slate-600 transition hover:text-slate-900 dark:text-slate-300 dark:hover:text-white sm:px-3">
+              Mod 4
+            </button>
+            <button type="button" data-filter="Security & Virtualization" class="module-filter-btn min-h-[48px] rounded-lg px-2.5 py-2 text-slate-600 transition hover:text-slate-900 dark:text-slate-300 dark:hover:text-white sm:px-3">
+              Mod 5
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Independent Format Mode Selector -->
+      <section class="flex flex-col gap-3">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Independent Test Modes
+          </h2>
+          <span class="text-xs text-slate-500 dark:text-slate-400">Single format</span>
+        </div>
+
+        <div class="grid gap-3 sm:grid-cols-3">
+          <button id="btn-mode-mc" type="button" class="group flex min-h-[48px] flex-col justify-between rounded-2xl border-2 border-slate-200 bg-white p-4 text-left shadow-sm transition hover:border-indigo-500 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:border-slate-700 dark:bg-[#1e293b] dark:hover:border-indigo-400 dark:focus:ring-offset-[#0f172a] sm:p-5">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-xs font-black text-indigo-700 transition group-hover:bg-indigo-600 group-hover:text-white dark:bg-indigo-950/70 dark:text-indigo-300">
+                  A–D
+                </span>
+                <span id="mc-count-badge" class="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                  15 items
+                </span>
+              </div>
+              <h3 class="mt-3.5 text-base font-bold text-slate-900 group-hover:text-indigo-700 dark:text-slate-50 dark:group-hover:text-indigo-300">
+                Multiple Choice
+              </h3>
+              <p class="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                4 balanced options (A–D) with shuffled order and zero length bias.
+              </p>
+            </div>
+            <div class="mt-4 flex items-center text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+              Start Pure MC <span class="ml-1 transition-transform group-hover:translate-x-1">&rarr;</span>
+            </div>
+          </button>
+
+          <button id="btn-mode-id" type="button" class="group flex min-h-[48px] flex-col justify-between rounded-2xl border-2 border-slate-200 bg-white p-4 text-left shadow-sm transition hover:border-indigo-500 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:border-slate-700 dark:bg-[#1e293b] dark:hover:border-indigo-400 dark:focus:ring-offset-[#0f172a] sm:p-5">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-xs font-black text-indigo-700 transition group-hover:bg-indigo-600 group-hover:text-white dark:bg-indigo-950/70 dark:text-indigo-300">
+                  Aa
+                </span>
+                <span id="id-count-badge" class="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                  15 items
+                </span>
+              </div>
+              <h3 class="mt-3.5 text-base font-bold text-slate-900 group-hover:text-indigo-700 dark:text-slate-50 dark:group-hover:text-indigo-300">
+                Identification
+              </h3>
+              <p class="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                Direct recall typing with typo tolerance and close-wording override.
+              </p>
+            </div>
+            <div class="mt-4 flex items-center text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+              Start Pure ID <span class="ml-1 transition-transform group-hover:translate-x-1">&rarr;</span>
+            </div>
+          </button>
+
+          <button id="btn-mode-tf" type="button" class="group flex min-h-[48px] flex-col justify-between rounded-2xl border-2 border-slate-200 bg-white p-4 text-left shadow-sm transition hover:border-indigo-500 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:border-slate-700 dark:bg-[#1e293b] dark:hover:border-indigo-400 dark:focus:ring-offset-[#0f172a] sm:p-5">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-xs font-black text-indigo-700 transition group-hover:bg-indigo-600 group-hover:text-white dark:bg-indigo-950/70 dark:text-indigo-300">
+                  T/F
+                </span>
+                <span id="tf-count-badge" class="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                  15 items
+                </span>
+              </div>
+              <h3 class="mt-3.5 text-base font-bold text-slate-900 group-hover:text-indigo-700 dark:text-slate-50 dark:group-hover:text-indigo-300">
+                True or False
+              </h3>
+              <p class="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                Rapid factual verification with large touch-ready True and False buttons.
+              </p>
+            </div>
+            <div class="mt-4 flex items-center text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+              Start Pure T/F <span class="ml-1 transition-transform group-hover:translate-x-1">&rarr;</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Full Combined Exam Options -->
+      <section class="flex flex-col gap-3">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Combined Full Exam
+          </h2>
+          <span class="text-xs text-slate-500 dark:text-slate-400">All formats</span>
+        </div>
+
+        <div class="grid gap-3 sm:grid-cols-2">
+          <button id="btn-mode-mixed" type="button" class="group flex min-h-[48px] items-center justify-between gap-3 rounded-2xl border-2 border-indigo-200 bg-white px-4 py-3.5 text-left shadow-sm transition hover:border-indigo-600 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-indigo-800/70 dark:bg-[#1e293b] dark:hover:border-indigo-400">
+            <div class="min-w-0">
+              <h3 class="text-sm font-bold text-slate-900 group-hover:text-indigo-700 dark:text-slate-50 dark:group-hover:text-indigo-300">
+                Interleaved Mixed Deck
+              </h3>
+              <p class="mt-0.5 text-xs text-slate-600 dark:text-slate-300">
+                Shuffled across MC, T/F, and Identification.
+              </p>
+            </div>
+            <span id="mixed-count-badge" class="shrink-0 rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300">
+              45 shuffled
+            </span>
+          </button>
+
+          <button id="btn-mode-ordered" type="button" class="group flex min-h-[48px] items-center justify-between gap-3 rounded-2xl border-2 border-slate-200 bg-white px-4 py-3.5 text-left shadow-sm transition hover:border-indigo-500 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-slate-700 dark:bg-[#1e293b] dark:hover:border-indigo-400">
+            <div class="min-w-0">
+              <h3 class="text-sm font-bold text-slate-900 group-hover:text-indigo-700 dark:text-slate-50 dark:group-hover:text-indigo-300">
+                Ordered Section Exam
+              </h3>
+              <p class="mt-0.5 text-xs text-slate-600 dark:text-slate-300">
+                Part 1 MC &rarr; Part 2 T/F &rarr; Part 3 ID.
+              </p>
+            </div>
+            <span id="ordered-count-badge" class="shrink-0 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+              45 items
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Keyboard Shortcuts Legend -->
+      <footer class="rounded-2xl border border-slate-200 bg-white/80 px-4 py-3 text-xs text-slate-600 dark:border-slate-700 dark:bg-[#1e293b]/80 dark:text-slate-300">
+        <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+          <span class="font-semibold text-slate-700 dark:text-slate-200">Shortcuts:</span>
+          <span><kbd class="font-mono-code rounded border border-slate-300 bg-slate-100 px-1.5 py-0.5 text-[11px] font-semibold text-slate-700 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200">A</kbd>–<kbd class="font-mono-code rounded border border-slate-300 bg-slate-100 px-1.5 py-0.5 text-[11px] font-semibold text-slate-700 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200">D</kbd> or <kbd class="font-mono-code rounded border border-slate-300 bg-slate-100 px-1.5 py-0.5 text-[11px] font-semibold text-slate-700 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200">1</kbd>–<kbd class="font-mono-code rounded border border-slate-300 bg-slate-100 px-1.5 py-0.5 text-[11px] font-semibold text-slate-700 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200">4</kbd> MC</span>
+          <span><kbd class="font-mono-code rounded border border-slate-300 bg-slate-100 px-1.5 py-0.5 text-[11px] font-semibold text-slate-700 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200">T</kbd> / <kbd class="font-mono-code rounded border border-slate-300 bg-slate-100 px-1.5 py-0.5 text-[11px] font-semibold text-slate-700 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200">F</kbd> True / False</span>
+          <span><kbd class="font-mono-code rounded border border-slate-300 bg-slate-100 px-1.5 py-0.5 text-[11px] font-semibold text-slate-700 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200">Enter</kbd> Submit / Next</span>
+        </div>
+      </footer>
+    </main>
+
+    <!-- ==================== QUIZ SCREEN ==================== -->
+    <section id="quiz-screen" class="hidden flex-1 flex-col gap-4">
+      <!-- Top HUD -->
+      <header class="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm dark:border-slate-700 dark:bg-[#1e293b] sm:p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex min-w-0 items-center gap-2.5">
+            <button id="exit-btn" type="button" class="inline-flex min-h-[48px] shrink-0 items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700">
+              &larr; Modes
+            </button>
+            <div class="min-w-0">
+              <p id="progress-label" class="truncate text-sm font-bold text-slate-900 dark:text-slate-50">Question 1 of 15</p>
+              <p id="mastered-label" class="truncate text-xs font-medium text-slate-500 dark:text-slate-400">Mastered 0 / 15</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <div class="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200">
+              Score: <span id="score-label" class="font-bold text-indigo-700 dark:text-indigo-300">0 / 0</span>
+            </div>
+            <div class="inline-flex items-center gap-1 rounded-xl border border-amber-200 bg-amber-50 px-2.5 py-2 text-xs font-semibold text-amber-800 dark:border-amber-700/60 dark:bg-amber-950/50 dark:text-amber-200">
+              <span aria-hidden="true">&#9889;</span>
+              <span id="streak-label" class="font-bold">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+          <div id="progress-bar" class="h-full rounded-full bg-indigo-600 transition-all duration-300 dark:bg-indigo-500" style="width: 0%"></div>
+        </div>
+      </header>
+
+      <!-- Active Card -->
+      <article id="question-card" class="flex min-w-0 flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-[#1e293b] sm:gap-5 sm:p-7">
+        <!-- Badges -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="type-badge" class="inline-flex items-center rounded-full bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300">
+              Multiple Choice
+            </span>
+            <span id="module-badge" class="inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+              Storage Management
+            </span>
+          </div>
+          <span id="review-badge" class="hidden items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800 dark:border-amber-700/70 dark:bg-amber-950/50 dark:text-amber-200">
+            &#8635; Spaced Review
+          </span>
+        </div>
+
+        <!-- Question Text -->
+        <h2 id="question-text" class="text-fluid-question min-w-0 break-words font-semibold text-slate-900 dark:text-slate-50"></h2>
+
+        <!-- MC Options Container -->
+        <div id="mc-container" class="hidden flex-col gap-3"></div>
+
+        <!-- TF Options Container -->
+        <div id="tf-container" class="hidden grid-cols-2 gap-3"></div>
+
+        <!-- Identification Input Container -->
+        <form id="id-form" class="hidden flex-col gap-3">
+          <div class="flex flex-col gap-3 sm:flex-row">
+            <input
+              id="id-input"
+              type="text"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder="Type exact term or acronym..."
+              class="min-h-[48px] w-full flex-1 rounded-xl border-2 border-slate-200 bg-slate-50 px-4 py-3 text-base font-medium text-slate-900 placeholder-slate-400 transition focus:border-indigo-500 focus:bg-white focus:outline-none dark:border-slate-600 dark:bg-slate-900/70 dark:text-slate-100 dark:placeholder-slate-400 dark:focus:border-indigo-400 dark:focus:bg-slate-900"
+            />
+            <button
+              id="id-submit"
+              type="submit"
+              class="min-h-[48px] w-full shrink-0 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-indigo-500 dark:hover:bg-indigo-400 dark:focus:ring-offset-[#1e293b] sm:w-auto"
+            >
+              Submit Answer
+            </button>
+          </div>
+          <p id="id-validation" class="hidden text-xs font-medium text-rose-600 dark:text-rose-400">
+            Please enter an answer before submitting.
+          </p>
+          <div id="id-correct-reveal" class="hidden rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-900 dark:border-emerald-700/70 dark:bg-emerald-950/50 dark:text-emerald-200">
+            Correct Answer: <span id="id-correct-value" class="font-bold"></span>
+          </div>
+        </form>
+
+        <!-- Instant Feedback Panel -->
+        <div id="feedback-card" class="hidden flex-col gap-3 rounded-xl border p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span id="feedback-icon" class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold"></span>
+              <h3 id="feedback-title" class="text-sm font-bold sm:text-base"></h3>
+            </div>
+            <span id="requeue-pill" class="hidden rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-800 dark:bg-amber-950/70 dark:text-amber-200">
+              Re-queued +4 cards
+            </span>
+          </div>
+
+          <p id="typo-notice" class="hidden rounded-lg border border-emerald-200 bg-white/80 px-3 py-2 text-xs font-semibold text-emerald-800 dark:border-emerald-700/60 dark:bg-slate-900/60 dark:text-emerald-200"></p>
+
+          <div id="wrong-breakdown" class="hidden rounded-lg border border-rose-200 bg-white/85 p-3.5 text-sm leading-relaxed text-slate-700 dark:border-rose-800/70 dark:bg-slate-900/60 dark:text-slate-200">
+            <p class="text-xs font-bold uppercase tracking-wider text-rose-700 dark:text-rose-300">Why your answer is wrong</p>
+            <p id="wrong-explanation-text" class="mt-1 break-words"></p>
+          </div>
+
+          <div id="correct-breakdown" class="rounded-lg border border-emerald-200 bg-white/85 p-3.5 text-sm leading-relaxed text-slate-700 dark:border-emerald-800/70 dark:bg-slate-900/60 dark:text-slate-200">
+            <p class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Why the right answer is correct</p>
+            <p id="correct-explanation-text" class="mt-1 break-words"></p>
+          </div>
+
+          <button
+            id="override-correct-btn"
+            type="button"
+            class="hidden min-h-[48px] w-full items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 sm:text-sm"
+          >
+            Mark as Correct (Close Wording)
+          </button>
+        </div>
+      </article>
+
+      <!-- Thumb-Zone Primary Action Bar -->
+      <div id="quiz-action-bar" class="sticky bottom-0 z-10 -mx-3 flex flex-col gap-2 border-t border-slate-200/90 bg-slate-50/95 px-3 py-3 backdrop-blur dark:border-slate-800 dark:bg-[#0f172a]/95 sm:static sm:mx-0 sm:flex-row sm:items-center sm:justify-between sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
+        <p id="shortcut-hint" class="text-center text-xs text-slate-500 dark:text-slate-400 sm:text-left"></p>
+        <button
+          id="next-btn"
+          type="button"
+          disabled
+          class="hidden min-h-[48px] w-full rounded-xl bg-slate-900 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:bg-indigo-600 dark:hover:bg-indigo-500 dark:focus:ring-offset-[#0f172a] sm:w-auto"
+        >
+          Next Question &rarr;
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== SUMMARY SCREEN ==================== -->
+    <section id="summary-screen" class="hidden my-auto flex-col gap-6 animate-card-enter">
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-[#1e293b] sm:p-8">
+        <div class="text-center">
+          <span id="summary-pill" class="inline-flex items-center rounded-full bg-indigo-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300">
+            Session Complete
+          </span>
+          <h2 id="summary-accuracy" class="mt-3 text-4xl font-extrabold tracking-tight text-slate-900 dark:text-slate-50 sm:text-5xl">
+            0%
+          </h2>
+          <p class="mt-1 text-sm font-medium text-slate-500 dark:text-slate-400">First-Attempt Accuracy</p>
+
+          <div class="mt-5 grid grid-cols-3 gap-2.5 rounded-xl border border-slate-100 bg-slate-50 p-3.5 dark:border-slate-700 dark:bg-slate-900/60 sm:gap-3 sm:p-4">
+            <div>
+              <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 sm:text-xs">First-Try Score</p>
+              <p id="summary-score" class="mt-0.5 text-base font-bold text-slate-900 dark:text-slate-50 sm:text-lg">0 / 0</p>
+            </div>
+            <div>
+              <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 sm:text-xs">Best Streak</p>
+              <p id="summary-streak" class="mt-0.5 text-base font-bold text-amber-600 dark:text-amber-400 sm:text-lg">0</p>
+            </div>
+            <div>
+              <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 sm:text-xs">Cards Reviewed</p>
+              <p id="summary-total-cards" class="mt-0.5 text-base font-bold text-slate-900 dark:text-slate-50 sm:text-lg">0</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Breakdown by Question Type -->
+        <div class="mt-6">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Performance by Format</h3>
+          <div id="stats-grid" class="mt-3 grid gap-3 sm:grid-cols-3">
+            <div id="stat-mc-card" class="rounded-xl border border-slate-200 p-3.5 dark:border-slate-700 dark:bg-slate-900/40">
+              <div class="flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-slate-300">
+                <span>Multiple Choice</span>
+                <span id="stat-mc-frac" class="text-slate-900 dark:text-slate-100">0/0</span>
+              </div>
+              <p id="stat-mc-pct" class="mt-1 text-xl font-bold text-slate-900 dark:text-slate-50">—</p>
+              <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                <div id="stat-mc-bar" class="h-full rounded-full bg-indigo-600 dark:bg-indigo-500" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div id="stat-tf-card" class="rounded-xl border border-slate-200 p-3.5 dark:border-slate-700 dark:bg-slate-900/40">
+              <div class="flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-slate-300">
+                <span>True or False</span>
+                <span id="stat-tf-frac" class="text-slate-900 dark:text-slate-100">0/0</span>
+              </div>
+              <p id="stat-tf-pct" class="mt-1 text-xl font-bold text-slate-900 dark:text-slate-50">—</p>
+              <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                <div id="stat-tf-bar" class="h-full rounded-full bg-indigo-600 dark:bg-indigo-500" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div id="stat-id-card" class="rounded-xl border border-slate-200 p-3.5 dark:border-slate-700 dark:bg-slate-900/40">
+              <div class="flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-slate-300">
+                <span>Identification</span>
+                <span id="stat-id-frac" class="text-slate-900 dark:text-slate-100">0/0</span>
+              </div>
+              <p id="stat-id-pct" class="mt-1 text-xl font-bold text-slate-900 dark:text-slate-50">—</p>
+              <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                <div id="stat-id-bar" class="h-full rounded-full bg-indigo-600 dark:bg-indigo-500" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Perfect / Missed List -->
+        <div id="perfect-banner" class="hidden mt-6 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-center text-sm font-semibold text-emerald-800 dark:border-emerald-700/70 dark:bg-emerald-950/50 dark:text-emerald-200">
+          Perfect score! Every question in this deck was mastered on the first attempt.
+        </div>
+
+        <div id="missed-section" class="hidden mt-6">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Questions Missed on First Attempt (<span id="missed-count">0</span>)
+          </h3>
+          <ul id="missed-list" class="mt-2.5 max-h-60 space-y-2.5 overflow-y-auto pr-1 text-sm"></ul>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+          <button id="retry-missed-btn" type="button" class="hidden min-h-[48px] flex-1 rounded-xl bg-rose-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-rose-700 focus:outline-none focus:ring-2 focus:ring-rose-500 focus:ring-offset-2 dark:focus:ring-offset-[#1e293b]">
+            Retry Missed Questions
+          </button>
+          <button id="restart-btn" type="button" class="min-h-[48px] flex-1 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:bg-indigo-500 dark:hover:bg-indigo-400 dark:focus:ring-offset-[#1e293b]">
+            Restart Same Deck
+          </button>
+          <button id="home-btn" type="button" class="min-h-[48px] flex-1 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-300 focus:ring-offset-2 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 dark:focus:ring-offset-[#1e293b]">
+            Back to Mode Selector
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const questions = [
+      // ==================== PART 1: MULTIPLE CHOICE (1-15) ====================
+      {
+        id: 1,
+        type: "mc",
+        module: "Storage Management",
+        question: "A magnetic disk's read-write head is currently at cylinder 53, and the pending cylinder request queue is [90, 20, 70, 30]. Using Shortest Seek Time First (SSTF) scheduling, what is the total head movement?",
+        options: [
+          "197 cylinders",
+          "107 cylinders",
+          "143 cylinders",
+          "103 cylinders"
+        ],
+        answer: "107 cylinders",
+        acceptedAnswers: null,
+        wrongExplanations: {
+          "197 cylinders": "197 cylinders is the movement for First Come First Served (FCFS: 53->90->20->70->30), which serves arrival order rather than nearest cylinder.",
+          "143 cylinders": "143 cylinders is pure SCAN moving down to cylinder 0 before reversing (53->30->20->0->70->90), rather than jumping greedily to the closest request.",
+          "103 cylinders": "Moving 53->30->20->70->90 gives 103 cylinders, but SSTF chooses 70 before 30 from cylinder 53 because |70 - 53| = 17 is smaller than |53 - 30| = 23."
+        },
+        correctExplanation: "From cylinder 53, SSTF picks the closest request each step: 53 -> 70 (17) -> 90 (20) -> 30 (60) -> 20 (10), totaling 17 + 20 + 60 + 10 = 107 cylinders."
+      },
+      {
+        id: 2,
+        type: "mc",
+        module: "Security & Virtualization",
+        question: "After enabling Windows Hyper-V on Windows 11 Pro and rebooting, how does the original Windows installation run?",
+        options: [
+          "As a bare-metal Host OS managing Hyper-V as a hosted Type II tool",
+          "As a privileged parent VM running above Hyper-V placed in Ring -1",
+          "As a Ring 0 peer kernel sharing direct hardware access with guests",
+          "As a shared container host kernel executing every guest application"
+        ],
+        answer: "As a privileged parent VM running above Hyper-V placed in Ring -1",
+        acceptedAnswers: null,
+        wrongExplanations: {
+          "As a bare-metal Host OS managing Hyper-V as a hosted Type II tool": "Hyper-V is a Type I (bare-metal) hypervisor even though you enable it from inside Windows; it does not sit on top of a Host OS like VirtualBox.",
+          "As a Ring 0 peer kernel sharing direct hardware access with guests": "Client guest kernels run inside isolated VMs above Ring -1 and trigger VM exits to the hypervisor for privileged hardware operations.",
+          "As a shared container host kernel executing every guest application": "VMs virtualize hardware and run independent guest kernels (such as Linux inside Windows), unlike OS-level containers."
+        },
+        correctExplanation: "Because Hyper-V is a Type I hypervisor, enabling it moves the original Windows OS into a privileged parent VM while Hyper-V executes beneath it in Ring -1."
+      },
+      {
+        id: 3,
+        type: "mc",
+        module: "Storage Management",
+        question: "A file system uses 4 KB (4,096-byte) allocation blocks. How much space is wasted due to internal fragmentation when storing a 10,000-byte file?",
+        options: [
+          "1,808 bytes",
+          "2,000 bytes",
+          "2,288 bytes",
+          "4,096 bytes"
+        ],
+        answer: "2,288 bytes",
+        acceptedAnswers: null,
+        wrongExplanations: {
+          "1,808 bytes": "1,808 bytes is the occupied portion of the third block (10,000 - 8,192), not the unused space wasted inside it.",
+          "2,000 bytes": "2,000 bytes incorrectly assumes decimal 4,000-byte blocks (12,000 - 10,000) instead of binary 4,096-byte blocks.",
+          "4,096 bytes": "4,096 bytes is the full size of one block; the third block stores 1,808 bytes of file data, leaving 2,288 bytes wasted."
+        },
+        correctExplanation: "10,000 / 4,096 = 2.44, so the file requires 3 whole blocks (3 x 4,096 = 12,288 bytes), leaving 12,288 - 10,000 = 2,288 bytes wasted in the final block."
+      },
+      {
+        id: 4,
+        type: "mc",
+        module: "Security & Virtualization",
+        question: "To immediately revoke one employee's access to grades.db and quickly audit who may open it, which access-matrix design fits best?",
+        options: [
+          "An access control list stored by row with each subject",
+          "A capability ticket list stored by row with each subject",
+          "A full uncompressed access matrix stored in main memory",
+          "An access control list stored by column with the object"
+        ],
+        answer: "An access control list stored by column with the object",
+        acceptedAnswers: null,
+        wrongExplanations: {
+          "An access control list stored by row with each subject": "Storing the access matrix by row produces a capability list, whereas an access control list corresponds to storing a column with the object.",
+          "A capability ticket list stored by row with each subject": "Capabilities make auditing who can use a specific file expensive and make revocation hard because tickets may have been copied.",
+          "A full uncompressed access matrix stored in main memory": "Real systems avoid storing the full access matrix directly because it is enormous and mostly empty."
+        },
+        correctExplanation: "An ACL stores one column of the access matrix directly with the object, making both per-file auditing and single-entry revocation immediate."
+      },
+      {
+        id: 5,
+        type: "mc",
+        module: "Storage Management",
+        question: "Which RAID level combines block-level striping with dual recovery codes (P + Q) to survive two concurrent disk failures without full mirroring?",
+        options: [
+          "RAID 6",
+          "RAID 5",
+          "RAID 0",
+          "RAID 1"
+        ],
+        answer: "RAID 6",
+        acceptedAnswers: null,
+        wrongExplanations: {
+          "RAID 5": "RAID 5 distributes a single parity block per stripe, so it can survive one disk failure before data is lost.",
+          "RAID 0": "RAID 0 performs striping with zero redundancy; any single disk failure loses data.",
+          "RAID 1": "RAID 1 uses full mirroring without striping or P + Q parity, sacrificing half of total capacity."
+        },
+        correctExplanation: "RAID 6 adds a second independent parity/recovery scheme (P + Q) across striped disks, tolerating two concurrent disk failures at lower capacity overhead than mirroring."
+      },
+      {
+        id: 6,
+        type: "mc",
+        module: "Security & Virtualization",
+        question: "In Hyper-V, you need two malware-analysis VMs to exchange network packets with each other while ensuring neither VM can reach the host computer or the physical LAN. Which virtual switch should you attach?",
+        options: [
+          "Internal virtual switch",
+          "Private virtual switch",
+          "External virtual switch",
+          "Default virtual switch"
+        ],
+        answer: "Private virtual switch",
+        acceptedAnswers: null,
+        wrongExplanations: {
+          "Internal virtual switch": "An internal virtual switch allows connected VMs to communicate with the host OS as well as each other, violating the host-isolation requirement.",
+          "External virtual switch": "An external virtual switch binds to a physical NIC, exposing the VMs to the physical network and Internet.",
+          "Default virtual switch": "Hyper-V's built-in Default Switch is an internal-type switch, which still permits traffic between the VMs and the host."
+        },
+        correctExplanation: "A private virtual switch permits communication strictly among the VMs connected to it—blocking traffic to both the host computer and the physical network."
+      },
+      {
+        id: 7,
+        type: "mc",
+        module: "Storage Management",
+        question: "With cache time 0.0001 ms and disk time 10 ms, raising the hit ratio from 80% to 95% via predictive caching changes effective access time by how much?",
+        options: [
+          "About 2x faster (from ~8.0 ms to ~4.0 ms)",
+          "About 1.2x faster (from ~2.0 ms to ~1.7 ms)",
+          "About 4x faster (from ~2.0 ms to ~0.5 ms)",
+          "About 15x faster (from ~1.5 ms to ~0.1 ms)"
+        ],
+        answer: "About 4x faster (from ~2.0 ms to ~0.5 ms)",
+        acceptedAnswers: null,
+        wrongExplanations: {
+          "About 2x faster (from ~8.0 ms to ~4.0 ms)": "8.0 ms and 4.0 ms result from multiplying the hit ratio (0.80 and 0.95) by disk time instead of the miss ratio (1 - h).",
+          "About 1.2x faster (from ~2.0 ms to ~1.7 ms)": "Effective access time is dominated by the miss penalty (1 - h) x t(disk), which drops from 20% to 5%—a fourfold reduction, not 1.2x.",
+          "About 15x faster (from ~1.5 ms to ~0.1 ms)": "Those timings do not follow the effective access formula h x t(cache) + (1 - h) x t(disk)."
+        },
+        correctExplanation: "Using h x t(cache) + (1 - h) x t(disk), 80% hits yields ~2.0 ms (0.20 x 10 ms) and 95% hits yields ~0.5 ms (0.05 x 10 ms)—making average access about 4 times faster."
+      },
+      {
+        id: 8,
+        type: "mc",
+        module: "Security & Virtualization",
+        question: "An AI intrusion detector evaluates 10,000 flows and records TP = 50, FP = 20, FN = 10, and TN = 9,920. What are its Precision and Recall?",
+        options: [
+          "Precision: 83.3%, Recall: 71.4%",
+          "Precision: 99.7%, Recall: 76.9%",
+          "Precision: 50.0%, Recall: 99.8%",
+          "Precision: 71.4%, Recall: 83.3%"
+        ],
+        answer: "Precision: 71.4%, Recall: 83.3%",
+        acceptedAnswers: null,
+        wrongExplanations: {
+          "Precision: 83.3%, Recall: 71.4%": "This swaps the denominators: Precision divides TP by predicted attacks (TP + FP = 70), whereas Recall divides TP by actual attacks (TP + FN = 60).",
+          "Precision: 99.7%, Recall: 76.9%": "99.7% is overall Accuracy (9,970 / 10,000) and 76.9% is the F1 harmonic mean, not Precision and Recall.",
+          "Precision: 50.0%, Recall: 99.8%": "50 is the raw TP count (not a percentage) and 99.8% is the true negative rate (9,920 / 9,940)."
+        },
+        correctExplanation: "Precision = TP / (TP + FP) = 50 / 70 = 71.4%, and Recall = TP / (TP + FN) = 50 / 60 = 83.3%."
+      },
+      {
+        id: 9,
+        type: "mc",
+        module: "Storage Management",
+        question: "A video player initiates a disk read for upcoming frames, returns control immediately so the app can keep decoding and displaying current frames, and receives a callback once the full transfer finishes. Which I/O style is this?",
+        options: [
+          "Asynchronous I/O",
+          "Non-blocking I/O",
+          "Blocking sync I/O",
+          "Polling-based I/O"
+        ],
+        answer: "Asynchronous I/O",
+        acceptedAnswers: null,
+        wrongExplanations: {
+          "Non-blocking I/O": "Non-blocking I/O returns immediately with whatever data is already available (all, some, or none), rather than notifying the app when a full background transfer completes.",
+          "Blocking sync I/O": "Blocking I/O suspends the calling thread in a wait queue until the disk transfer finishes, stalling frame decoding.",
+          "Polling-based I/O": "Polling wastes CPU cycles repeatedly checking a device status register instead of letting the app run and notifying it on completion."
+        },
+        correctExplanation: "In asynchronous I/O, the system call returns immediately while the OS completes the full transfer in the background and signals the application via a variable, signal, or callback."
+      },
+      {
+        id: 10,
+        type: "mc",
+        module: "Security & Virtualization",
+        question: "After enabling Windows Hyper-V on a workstation, existing Oracle VirtualBox VMs fail to start or run extremely slowly. What causes this conflict?",
+        options: [
+          "Hyper-V disables Second-Level Address Translation inside the CPU firmware.",
+          "Both hypervisors compete for exclusive control of VT-x/AMD-V extensions.",
+          "VirtualBox runs as a Type I hypervisor conflicting with Hyper-V Manager.",
+          "Windows editions restrict physical hosts to running one virtual hard disk."
+        ],
+        answer: "Both hypervisors compete for exclusive control of VT-x/AMD-V extensions.",
+        acceptedAnswers: null,
+        wrongExplanations: {
+          "Hyper-V disables Second-Level Address Translation inside the CPU firmware.": "Hyper-V actively uses SLAT; it does not disable the hardware feature, it claims exclusive ownership of virtualization extensions.",
+          "VirtualBox runs as a Type I hypervisor conflicting with Hyper-V Manager.": "Oracle VirtualBox is a Type II (hosted) hypervisor, and the conflict occurs over CPU virtualization extensions rather than management consoles.",
+          "Windows editions restrict physical hosts to running one virtual hard disk.": "Hosts can run multiple VMs and virtual disks; the conflict is between two hypervisors claiming hardware virtualization simultaneously."
+        },
+        correctExplanation: "Two hypervisors should not run on one host simultaneously because both demand exclusive control of hardware virtualization extensions (VT-x/AMD-V), causing the second to fail or crawl."
+      },
+      {
+        id: 11,
+        type: "mc",
+        module: "Storage Management",
+        question: "Which disk-block allocation method avoids external fragmentation, supports fast direct access, and lets files grow easily, at the cost of dedicating an extra metadata block per file?",
+        options: [
+          "Contiguous allocation",
+          "Linked allocation",
+          "Indexed allocation",
+          "Bit-vector allocation"
+        ],
+        answer: "Indexed allocation",
+        acceptedAnswers: null,
+        wrongExplanations: {
+          "Contiguous allocation": "Contiguous allocation suffers from external fragmentation and makes file growth hard when adjacent blocks are occupied.",
+          "Linked allocation": "Linked allocation avoids external fragmentation and grows easily, but it lacks fast direct access because pointers must be traversed sequentially.",
+          "Bit-vector allocation": "A bit vector is a free-space tracking structure, not a file-block allocation method."
+        },
+        correctExplanation: "Indexed allocation places all block pointers for a file into an index block, eliminating external fragmentation and enabling direct access while paying index-block overhead."
+      },
+      {
+        id: 12,
+        type: "mc",
+        module: "Security & Virtualization",
+        question: "Why can a virtual machine run a Windows guest OS on a Linux host, whereas a standard container cannot?",
+        options: [
+          "Containers require VT-x/AMD-V extensions restricted to Linux hosts.",
+          "Containers lack isolated file systems and virtual network interfaces.",
+          "VMs run guest binaries directly in Ring 3 without loading a kernel.",
+          "VMs boot their own guest kernel, while containers share the host OS."
+        ],
+        answer: "VMs boot their own guest kernel, while containers share the host OS.",
+        acceptedAnswers: null,
+        wrongExplanations: {
+          "Containers require VT-x/AMD-V extensions restricted to Linux hosts.": "Hardware virtualization extensions (VT-x/AMD-V) are used by VMs, not containers, and support any compatible guest OS.",
+          "Containers lack isolated file systems and virtual network interfaces.": "Containers do have isolated views of file systems, processes, and networks; their OS limitation comes from kernel sharing.",
+          "VMs run guest binaries directly in Ring 3 without loading a kernel.": "Every VM runs a full guest OS with its own Ring 0 guest kernel inside virtualized hardware."
+        },
+        correctExplanation: "A VM emulates physical hardware so a completely different guest OS and kernel can boot inside it, whereas containers share the host OS kernel and must match it."
+      },
+      {
+        id: 13,
+        type: "mc",
+        module: "Storage Management",
+        question: "In the layered file-system architecture, which layer translates logical file blocks into physical disk blocks and tracks free space?",
+        options: [
+          "File-organization module",
+          "Logical file-system layer",
+          "Basic file-system layer",
+          "I/O control driver layer"
+        ],
+        answer: "File-organization module",
+        acceptedAnswers: null,
+        wrongExplanations: {
+          "Logical file-system layer": "The logical file system sits above the file-organization module and manages metadata, directory structures, and file-name-to-FCB mappings.",
+          "Basic file-system layer": "The basic file system sits below it and issues generic commands to device drivers to read and write raw physical blocks.",
+          "I/O control driver layer": "I/O control contains device drivers and interrupt handlers that communicate directly with hardware controllers."
+        },
+        correctExplanation: "The file-organization module knows about files, their logical blocks, and physical blocks—handling logical-to-physical block translation and free-space allocation."
+      },
+      {
+        id: 14,
+        type: "mc",
+        module: "Security & Virtualization",
+        question: "How does a semi-supervised autoencoder detect novel intrusions when trained solely on clean normal network traffic (without labeled attack samples)?",
+        options: [
+          "It compares packet payloads against a database of known signatures.",
+          "It scores structural deviation using high reconstruction error.",
+          "It classifies flows using supervised labels from prior attack logs.",
+          "It blocks encrypted packets arriving on unfamiliar destination ports."
+        ],
+        answer: "It scores structural deviation using high reconstruction error.",
+        acceptedAnswers: null,
+        wrongExplanations: {
+          "It compares packet payloads against a database of known signatures.": "Matching known patterns in a database describes signature-based detection, not an autoencoder neural model.",
+          "It classifies flows using supervised labels from prior attack logs.": "A semi-supervised autoencoder is trained exclusively on normal data and requires no labeled attack samples.",
+          "It blocks encrypted packets arriving on unfamiliar destination ports.": "Autoencoders score structural deviation via reconstruction error; they do not blindly block traffic by port."
+        },
+        correctExplanation: "Trained on normal traffic, an autoencoder compresses and accurately reconstructs normal inputs, so structurally unusual traffic produces a high reconstruction error used as the anomaly score."
+      },
+      {
+        id: 15,
+        type: "mc",
+        module: "Storage Management",
+        question: "How do copy-on-write file systems such as ZFS and WAFL prevent on-disk inconsistency during a sudden power failure?",
+        options: [
+          "They disable RAM caching and force synchronous fsck checks on writes.",
+          "They stage file data inside swap partitions before updating the MBR.",
+          "They write changes to fresh blocks and update pointers once complete.",
+          "They depend on RAID 0 striping to rebuild interrupted disk sectors."
+        ],
+        answer: "They write changes to fresh blocks and update pointers once complete.",
+        acceptedAnswers: null,
+        wrongExplanations: {
+          "They disable RAM caching and force synchronous fsck checks on writes.": "ZFS and WAFL still use caching and explicitly eliminate the need for post-crash fsck consistency scans.",
+          "They stage file data inside swap partitions before updating the MBR.": "Swap partitions extend virtual memory and the MBR holds boot code/partition tables—neither stores general file-system writes.",
+          "They depend on RAID 0 striping to rebuild interrupted disk sectors.": "RAID 0 has no parity and loses data on disk failure; moreover, RAID protects against hardware loss rather than mid-write crashes."
+        },
+        correctExplanation: "Copy-on-write writes new data to unallocated blocks and atomically flips pointers afterward, leaving the previous consistent state (or snapshot) intact if power fails mid-write."
+      },
+
+      // ==================== PART 2: TRUE OR FALSE (16-30) ====================
+      {
+        id: 16,
+        type: "tf",
+        module: "Security & Virtualization",
+        question: "A computer system can have strong internal OS protection mechanisms and still be insecure if an administrator chooses a weak password.",
+        options: ["True", "False"],
+        answer: "True",
+        acceptedAnswers: null,
+        wrongExplanations: {
+          "False": "Protection covers internal OS rules controlling what processes can do, whereas security covers the whole system including users and credentials—weak passwords compromise overall security."
+        },
+        correctExplanation: "Protection mechanisms are internal tools, while security is the broader goal; weak authentication lets attackers hijack legitimate accounts despite sound internal access controls."
+      },
+      {
+        id: 17,
+        type: "tf",
+        module: "Storage Management",
+        question: "Deploying RAID 5 or RAID 6 eliminates the need for off-site backups because parity blocks protect against software bugs that corrupt files and accidental deletions.",
+        options: ["True", "False"],
+        answer: "False",
+        acceptedAnswers: null,
+        wrongExplanations: {
+          "True": "RAID only guards against physical disk failures; software bugs, ransomware, accidental deletions, and site disasters (fire/theft) still destroy data on RAID arrays."
+        },
+        correctExplanation: "RAID is not a replacement for backups: if a bug or attacker writes bad data or deletes a file, RAID faithfully mirrors or computes parity over that corrupted change."
+      },
+      {
+        id: 18,
+        type: "tf",
+        module: "Security & Virtualization",
+        question: "Requiring a user to enter both a complex password and a secret PIN qualifies as multi-factor authentication (MFA) because two separate secrets are checked.",
+        options: ["True", "False"],
+        answer: "False",
+        acceptedAnswers: null,
+        wrongExplanations: {
+          "True": "Both a password and a PIN belong to the same factor category ('something you know'), so combining them does not constitute multi-factor authentication."
+        },
+        correctExplanation: "MFA requires evidence from two or more distinct categories (something you know, something you have, or something you are)—two knowledge secrets are still single-factor."
+      },
+      {
+        id: 19,
+        type: "tf",
+        module: "Storage Management",
+        question: "A buffer may hold the only existing copy of a data item in transit, whereas a cache holds a copy on faster storage of an item that already resides elsewhere.",
+        options: ["True", "False"],
+        answer: "True",
+        acceptedAnswers: null,
+        wrongExplanations: {
+          "False": "That distinction is fundamental in the kernel I/O subsystem: buffers hold sole in-transit copies (e.g., for copy semantics or speed matching), while caches hold faster duplicate copies."
+        },
+        correctExplanation: "A buffer manages data in transit (which may not exist anywhere else yet), whereas a cache accelerates access by keeping a duplicate copy of data stored elsewhere."
+      },
+      {
+        id: 20,
+        type: "tf",
+        module: "Security & Virtualization",
+        question: "A UNIX file descriptor behaves like a capability: once a process has opened a file, that open ticket remains valid even if the file's permissions are later tightened.",
+        options: ["True", "False"],
+        answer: "True",
+        acceptedAnswers: null,
+        wrongExplanations: {
+          "False": "Access permissions are checked when open() creates the file descriptor; afterward, the descriptor acts as a held capability ticket that stays usable until closed."
+        },
+        correctExplanation: "General-purpose OSs use ACLs/modes on persistent files and capabilities for transient access: a UNIX file descriptor acts as a ticket that remains valid after permission changes."
+      },
+      {
+        id: 21,
+        type: "tf",
+        module: "Storage Management",
+        question: "Least Recently Used (LRU) is the ideal cache replacement policy for reading large sequential files because recently read pages are the most likely to be accessed again immediately.",
+        options: ["True", "False"],
+        answer: "False",
+        acceptedAnswers: null,
+        wrongExplanations: {
+          "True": "In sequential access, a page just read will not be needed again soon—the next sequential page will be—so LRU wastes cache holding stale pages."
+        },
+        correctExplanation: "LRU performs poorly on sequential file scans; sequential workloads instead benefit from free-behind (evicting a page once the next is requested) and read-ahead."
+      },
+      {
+        id: 22,
+        type: "tf",
+        module: "Security & Virtualization",
+        question: "Restoring a virtual machine to an older snapshot is always a safe security action because it guarantees the guest returns to a stronger patch level.",
+        options: ["True", "False"],
+        answer: "False",
+        acceptedAnswers: null,
+        wrongExplanations: {
+          "True": "Rolling back to an older snapshot can undo security patches applied since the snapshot was taken and can even revive revoked credentials."
+        },
+        correctExplanation: "Restoring an old snapshot rolls the VM backward in time—potentially reintroducing unpatched vulnerabilities and resurrecting expired or compromised keys and passwords."
+      },
+      {
+        id: 23,
+        type: "tf",
+        module: "Storage Management",
+        question: "For a 7,200 RPM magnetic hard disk, one full rotation takes about 8.33 ms, making the average rotational latency approximately 4.17 ms (half a rotation).",
+        options: ["True", "False"],
+        answer: "True",
+        acceptedAnswers: null,
+        wrongExplanations: {
+          "False": "60,000 ms / 7,200 RPM = 8.33 ms per revolution, and since the target sector is on average half a turn away, average rotational latency is 8.33 / 2 = 4.17 ms."
+        },
+        correctExplanation: "At 7,200 RPM, one revolution takes 60,000 / 7,200 = 8.33 ms, so half a revolution yields an average rotational latency of ~4.17 ms."
+      },
+      {
+        id: 24,
+        type: "tf",
+        module: "Security & Virtualization",
+        question: "Storing audit logs solely on the local hard drive of the monitored host is sufficient to guarantee forensic integrity against a kernel-level (Ring 0) compromise.",
+        options: ["True", "False"],
+        answer: "False",
+        acceptedAnswers: null,
+        wrongExplanations: {
+          "True": "An attacker who gains Ring 0 privileges on the host controls its local disk and can alter or erase local audit logs to hide their tracks."
+        },
+        correctExplanation: "Audit logs are only trustworthy if they are append-only and shipped off the generating host to a remote collector that a local Ring 0 attacker cannot modify."
+      },
+      {
+        id: 25,
+        type: "tf",
+        module: "Storage Management",
+        question: "In file-system on-disk structures, the superblock is used by Windows NTFS volumes while the Master File Table (MFT) belongs to UNIX/Linux file systems.",
+        options: ["True", "False"],
+        answer: "False",
+        acceptedAnswers: null,
+        wrongExplanations: {
+          "True": "This reverses the two OS file systems: the superblock belongs to UNIX/Linux file systems, while the Master File Table (MFT) is used by Windows NTFS."
+        },
+        correctExplanation: "UNIX/Linux file systems store volume control metadata in the superblock (and per-file metadata in inodes), whereas Windows NTFS uses the Master File Table (MFT)."
+      },
+      {
+        id: 26,
+        type: "tf",
+        module: "Security & Virtualization",
+        question: "If an AI intrusion detector achieves 99.5% accuracy on real network traffic that is 99.5% benign, it proves the model is catching nearly all real attacks.",
+        options: ["True", "False"],
+        answer: "False",
+        acceptedAnswers: null,
+        wrongExplanations: {
+          "True": "On 99.5% benign traffic, a trivial model that predicts 'normal' for every single flow scores 99.5% accuracy while missing 100% of attacks."
+        },
+        correctExplanation: "Due to severe class imbalance in network traffic, overall accuracy misleads; security teams must evaluate Precision, Recall, F1, and False Positive Rate instead."
+      },
+      {
+        id: 27,
+        type: "tf",
+        module: "Storage Management",
+        question: "Implementing swap space as a raw disk partition is faster than using a swap file inside a regular file system, but enlarging it requires repartitioning.",
+        options: ["True", "False"],
+        answer: "True",
+        acceptedAnswers: null,
+        wrongExplanations: {
+          "False": "Raw swap partitions bypass directory lookup overhead and avoid fragmentation, making them faster than swap files, though resizing them requires altering partitions."
+        },
+        correctExplanation: "A raw swap partition gives the OS direct block control without file-system or fragmentation overhead, trading easy resizing for higher speed and efficiency."
+      },
+      {
+        id: 28,
+        type: "tf",
+        module: "Security & Virtualization",
+        question: "Signature-based intrusion detection systems are the best choice for catching brand-new zero-day exploits because they learn statistical baselines of normal behavior.",
+        options: ["True", "False"],
+        answer: "False",
+        acceptedAnswers: null,
+        wrongExplanations: {
+          "True": "Signature-based IDPS compare events against a database of known attack patterns and are blind to zero-days; learning normal baselines is anomaly-based detection."
+        },
+        correctExplanation: "Signature-based detection excels on known threats with low false alarms but cannot detect zero-day attacks absent from its signature database—anomaly detection addresses novel attacks."
+      },
+      {
+        id: 29,
+        type: "tf",
+        module: "Storage Management",
+        question: "When a damaged disk sector can be repaired using its Error-Correcting Code (ECC), it is classified as a soft error handled by the disk controller without the OS noticing.",
+        options: ["True", "False"],
+        answer: "True",
+        acceptedAnswers: null,
+        wrongExplanations: {
+          "False": "ECC-recoverable sector damage is a soft error silently corrected by the controller; only unrecoverable damage becomes a hard error requiring OS/backup recovery."
+        },
+        correctExplanation: "Soft errors are repaired transparently by the disk controller using ECC laid down during low-level formatting, whereas unrecoverable sectors are hard errors."
+      },
+      {
+        id: 30,
+        type: "tf",
+        module: "Security & Virtualization",
+        question: "Even if a hypervisor has zero software flaws, co-resident VMs can still leak information across the isolation boundary through side-channel attacks on shared CPU caches and branch predictors.",
+        options: ["True", "False"],
+        answer: "True",
+        acceptedAnswers: null,
+        wrongExplanations: {
+          "False": "Co-resident VMs share physical CPU caches, memory buses, and branch predictors, allowing timing-based side-channel leaks (such as Spectre/Meltdown) without hypervisor bugs."
+        },
+        correctExplanation: "Shared physical microarchitectural hardware lets co-resident VMs observe subtle timing differences across caches and branch predictors, bypassing pure software isolation."
+      },
+
+      // ==================== PART 3: IDENTIFICATION (31-45) ====================
+      {
+        id: 31,
+        type: "id",
+        module: "Storage Management",
+        question: "Identify the hardware mechanism that allows a fast device controller to transfer an entire block of data directly to or from main memory, interrupting the CPU only once when the transfer counter reaches zero.",
+        options: null,
+        answer: "Direct Memory Access (DMA)",
+        acceptedAnswers: ["dma", "direct memory access", "direct memory access (dma)", "dma controller"],
+        wrongExplanations: {
+          default: "Interrupting the CPU on every byte would overwhelm it on fast disks; Direct Memory Access (DMA) offloads the byte-by-byte memory copy to a dedicated DMA controller."
+        },
+        correctExplanation: "Direct Memory Access (DMA) lets a DMA controller transfer entire blocks between a device and RAM independently, involving the CPU only at setup and completion."
+      },
+      {
+        id: 32,
+        type: "id",
+        module: "Security & Virtualization",
+        question: "Identify the security component—present in an OS kernel and beneath it in a hypervisor—that mediates every access request and must be tamper-proof, always invoked, and small enough to verify.",
+        options: null,
+        answer: "Reference Monitor",
+        acceptedAnswers: ["reference monitor", "the reference monitor"],
+        wrongExplanations: {
+          default: "The three classic properties—tamper-proof, always invoked, and small enough to verify—specifically define the Reference Monitor."
+        },
+        correctExplanation: "A reference monitor is the enforcement component through which every subject-to-object access request must pass before being permitted."
+      },
+      {
+        id: 33,
+        type: "id",
+        module: "Storage Management",
+        question: "Identify the kernel I/O technique that saves output for a non-sharable device (such as a printer) into separate files and queues those jobs sequentially so multiple processes do not mix their streams.",
+        options: null,
+        answer: "Spooling",
+        acceptedAnswers: ["spooling", "spool", "spooler"],
+        wrongExplanations: {
+          default: "Unlike general caching or device reservation alone, Spooling holds complete job outputs in spool files on disk and feeds them one by one to a dedicated device."
+        },
+        correctExplanation: "Spooling intercepts concurrent output streams bound for a sequential device like a printer, saving each job as a separate spool file to print cleanly in turn."
+      },
+      {
+        id: 34,
+        type: "id",
+        module: "Security & Virtualization",
+        question: "In Virtual Machine Introspection (VMI), identify the practical difficulty caused by the hypervisor seeing only raw memory bytes and page tables rather than high-level OS abstractions like 'the process list'.",
+        options: null,
+        answer: "Semantic Gap",
+        acceptedAnswers: ["semantic gap", "the semantic gap"],
+        wrongExplanations: {
+          default: "While VMI protects the detector from guest rootkits, translating raw hardware state (bytes, registers, page tables) into OS concepts is called bridging the Semantic Gap."
+        },
+        correctExplanation: "The semantic gap is the mismatch between low-level memory/CPU state visible to the hypervisor and high-level OS data structures inside the guest."
+      },
+      {
+        id: 35,
+        type: "id",
+        module: "Storage Management",
+        question: "Identify the OS abstraction layer (built in Linux on inode, file, superblock, and dentry objects) that gives applications one uniform interface across diverse file systems such as ext4, NTFS, and network shares.",
+        options: null,
+        answer: "Virtual File System (VFS)",
+        acceptedAnswers: ["vfs", "virtual file system", "virtual file systems", "virtual file system (vfs)"],
+        wrongExplanations: {
+          default: "The layer providing a single uniform system-call interface (open, read, write) across multiple underlying file-system implementations is the Virtual File System (VFS)."
+        },
+        correctExplanation: "The Virtual File System (VFS) abstracts specific file-system formats behind four core object types so programs interact uniformly with local, removable, and network storage."
+      },
+      {
+        id: 36,
+        type: "id",
+        module: "Security & Virtualization",
+        question: "Identify the Saltzer and Schroeder protection principle that states every subject must be given only the minimum rights it needs, for the shortest time it needs them.",
+        options: null,
+        answer: "Least Privilege",
+        acceptedAnswers: ["least privilege", "principle of least privilege"],
+        wrongExplanations: {
+          default: "Restricting each subject to minimum necessary permissions for the minimum duration—violated by running daily tasks as root or Administrator—is Least Privilege."
+        },
+        correctExplanation: "Least privilege limits damage from bugs, malware, or misuse by granting subjects only the exact rights required for their task and duration."
+      },
+      {
+        id: 37,
+        type: "id",
+        module: "Storage Management",
+        question: "Identify the first sector of a BIOS-booted disk that holds a small bootstrap program and the partition table used to locate and load the active OS partition.",
+        options: null,
+        answer: "Master Boot Record (MBR)",
+        acceptedAnswers: ["mbr", "master boot record", "master boot record (mbr)"],
+        wrongExplanations: {
+          default: "In legacy BIOS booting, the ROM bootstrap reads sector 0—the Master Boot Record (MBR)—to find the partition table and active partition."
+        },
+        correctExplanation: "The Master Boot Record (MBR) occupies the disk's first sector, storing the partition table and initial boot code that hands off to the active partition's boot block."
+      },
+      {
+        id: 38,
+        type: "id",
+        module: "Security & Virtualization",
+        question: "Identify the severe multi-tenant virtualization attack in which malicious guest code exploits a hypervisor flaw (often in emulated device code) to break isolation and gain privileged access to the host OS.",
+        options: null,
+        answer: "VM Escape",
+        acceptedAnswers: ["vm escape", "virtual machine escape", "hypervisor escape"],
+        wrongExplanations: {
+          default: "Breaking out of a guest VM across the hypervisor boundary into the underlying host (and potentially co-resident guests) is specifically called a VM Escape."
+        },
+        correctExplanation: "A VM escape bypasses the VMM isolation boundary—typically targeting guest-controlled inputs in emulated devices—compromising the host and all co-resident tenants."
+      },
+      {
+        id: 39,
+        type: "id",
+        module: "Storage Management",
+        question: "In magnetic disk geometry, identify the term for the set of tracks located at the exact same radial distance from the spindle across all platters.",
+        options: null,
+        answer: "Cylinder",
+        acceptedAnswers: ["cylinder", "cylinders"],
+        wrongExplanations: {
+          default: "A track is one ring on a single platter surface; the stack of aligned tracks at the same arm position across all platters forms a Cylinder."
+        },
+        correctExplanation: "All read-write heads move together on one arm, so the aligned tracks across every platter at a given radius form a cylinder reachable with zero extra seek."
+      },
+      {
+        id: 40,
+        type: "id",
+        module: "Security & Virtualization",
+        question: "Identify the CPU hardware feature—marketed as Intel EPT or AMD RVI/NPT and required by Hyper-V—that accelerates translating guest-physical addresses into host-physical addresses.",
+        options: null,
+        answer: "Second-Level Address Translation (SLAT)",
+        acceptedAnswers: ["slat", "second-level address translation", "second level address translation", "second-level address translation (slat)", "ept", "intel ept", "amd rvi", "amd npt", "rvi", "npt"],
+        wrongExplanations: {
+          default: "While VT-x/AMD-V provide base execution virtualization, hardware-assisted guest-to-host physical memory mapping is Second-Level Address Translation (SLAT)."
+        },
+        correctExplanation: "Second-Level Address Translation (SLAT), implemented as Intel EPT or AMD RVI/NPT, eliminates slow software shadow page tables by translating guest-physical to host-physical addresses in hardware."
+      },
+      {
+        id: 41,
+        type: "id",
+        module: "Storage Management",
+        question: "Identify the memory-management cache design that lets standard file I/O (read/write) and memory-mapped I/O share a single cache so file data is never duplicated or left inconsistent.",
+        options: null,
+        answer: "Unified Buffer Cache",
+        acceptedAnswers: ["unified buffer cache", "a unified buffer cache"],
+        wrongExplanations: {
+          default: "Keeping separate buffer and page caches risks double-caching and stale copies; merging them into one shared pool is a Unified Buffer Cache."
+        },
+        correctExplanation: "A unified buffer cache serves both file system calls and virtual-memory page mapping from one shared cache, preventing duplicate storage and consistency bugs."
+      },
+      {
+        id: 42,
+        type: "id",
+        module: "Security & Virtualization",
+        question: "Identify the AI-IDS limitation where an intrusion model's accuracy steadily degrades over months with no code changes because legitimate user workloads, apps, or schedules have shifted away from the training baseline.",
+        options: null,
+        answer: "Concept Drift",
+        acceptedAnswers: ["concept drift", "data drift", "baseline drift"],
+        wrongExplanations: {
+          default: "When normal behavior evolves (e.g., new software or remote work) and causes previously valid models to misclassify benign traffic, the phenomenon is Concept Drift."
+        },
+        correctExplanation: "Concept drift occurs as legitimate baseline behavior changes over time, requiring scheduled model retraining on freshly labeled traffic."
+      },
+      {
+        id: 43,
+        type: "id",
+        module: "Storage Management",
+        question: "Identify the DOS-era linked-allocation variation that places all block-chaining pointers in one central table at the beginning of the disk so it can be cached in RAM for much faster random access.",
+        options: null,
+        answer: "File Allocation Table (FAT)",
+        acceptedAnswers: ["fat", "file allocation table", "file allocation table (fat)"],
+        wrongExplanations: {
+          default: "Extracting next-block pointers out of data blocks into a dedicated table at the start of the volume is the File Allocation Table (FAT) design."
+        },
+        correctExplanation: "The File Allocation Table (FAT) centralizes linked-allocation pointers in one disk table that can be cached in memory, eliminating slow disk seeks during random reads."
+      },
+      {
+        id: 44,
+        type: "id",
+        module: "Security & Virtualization",
+        question: "Identify the general category of hypervisor software packages installed inside a guest OS (such as Hyper-V Integration Services or VirtualBox Guest Additions) to fix 800x600 display limits, mouse capture, clipboard sharing, and time sync.",
+        options: null,
+        answer: "Guest Utilities",
+        acceptedAnswers: ["guest utilities", "guest additions", "virtualbox guest additions", "integration services", "hyper-v integration services", "vmware tools", "guest tools"],
+        wrongExplanations: {
+          default: "A sluggish VM stuck at 800x600 resolution is missing the hypervisor's Guest Utilities (e.g., Hyper-V Integration Services, VirtualBox Guest Additions, or VMware Tools)."
+        },
+        correctExplanation: "Guest utilities install paravirtualized drivers and integration agents inside the guest OS to provide smooth display scaling, pointer release, shared clipboard, and clock sync."
+      },
+      {
+        id: 45,
+        type: "id",
+        module: "Storage Management",
+        question: "Identify the general term for the continuous operational data produced by storage systems—such as file access logs, device response latencies, reallocated sector counts, and error reports—that AI models train on.",
+        options: null,
+        answer: "Telemetry",
+        acceptedAnswers: ["telemetry", "storage telemetry"],
+        wrongExplanations: {
+          default: "The operational metrics, access histories, latency measurements, and disk health indicators fed into intelligent storage ML models are known as Telemetry."
+        },
+        correctExplanation: "Storage telemetry captures ongoing access patterns, latency, and health indicators, giving ML models the raw signal needed for predictive caching, tiering, and failure alerts."
+      }
+    ];
+
+    // ==================== THEME STATE ====================
+    const THEME_KEY = "os-reviewer-theme";
+    const themeToggle = document.getElementById("theme-toggle");
+    const themeIconMoon = document.getElementById("theme-icon-moon");
+    const themeIconSun = document.getElementById("theme-icon-sun");
+    const themeToggleLabel = document.getElementById("theme-toggle-label");
+
+    function applyTheme(isDark) {
+      document.documentElement.classList.toggle("dark", isDark);
+      themeToggle.setAttribute("aria-pressed", String(isDark));
+      themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+      if (isDark) {
+        themeIconMoon.classList.add("hidden");
+        themeIconSun.classList.remove("hidden");
+        themeToggleLabel.textContent = "Light";
+      } else {
+        themeIconMoon.classList.remove("hidden");
+        themeIconSun.classList.add("hidden");
+        themeToggleLabel.textContent = "Dark";
+      }
+    }
+
+    function initTheme() {
+      let saved = null;
+      try {
+        saved = localStorage.getItem(THEME_KEY);
+      } catch (e) {}
+      const mql = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+      const isDark = saved ? saved === "dark" : Boolean(mql && mql.matches);
+      applyTheme(isDark);
+
+      if (mql && typeof mql.addEventListener === "function") {
+        mql.addEventListener("change", (ev) => {
+          let manual = null;
+          try {
+            manual = localStorage.getItem(THEME_KEY);
+          } catch (e) {}
+          if (!manual) {
+            applyTheme(ev.matches);
+          }
+        });
+      }
+    }
+
+    themeToggle.addEventListener("click", () => {
+      const nextDark = !document.documentElement.classList.contains("dark");
+      try {
+        localStorage.setItem(THEME_KEY, nextDark ? "dark" : "light");
+      } catch (e) {}
+      applyTheme(nextDark);
+    });
+
+    // ==================== QUIZ STATE ====================
+    let selectedFilter = "all";
+    let sessionMode = "mc"; // "mc" | "id" | "tf" | "mixed" | "ordered"
+    let baseDeck = [];
+    let queue = [];
+    let currentIndex = 0;
+    let currentShuffledOptions = [];
+    let streak = 0;
+    let bestStreak = 0;
+    let totalCardsAnswered = 0;
+    let answered = false;
+    let lastWrongContext = null;
+
+    const firstAttemptResults = new Map(); // id -> boolean
+    const masteredIds = new Set();
+    const missedIds = new Set();
+
+    // ==================== DOM REFS ====================
+    const navHomeBtn = document.getElementById("nav-home-btn");
+    const startScreen = document.getElementById("start-screen");
+    const quizScreen = document.getElementById("quiz-screen");
+    const summaryScreen = document.getElementById("summary-screen");
+
+    const scopeSummary = document.getElementById("scope-summary");
+    const mcCountBadge = document.getElementById("mc-count-badge");
+    const idCountBadge = document.getElementById("id-count-badge");
+    const tfCountBadge = document.getElementById("tf-count-badge");
+    const orderedCountBadge = document.getElementById("ordered-count-badge");
+    const mixedCountBadge = document.getElementById("mixed-count-badge");
+    const filterButtons = Array.from(document.querySelectorAll(".module-filter-btn"));
+
+    const btnModeMc = document.getElementById("btn-mode-mc");
+    const btnModeId = document.getElementById("btn-mode-id");
+    const btnModeTf = document.getElementById("btn-mode-tf");
+    const btnModeOrdered = document.getElementById("btn-mode-ordered");
+    const btnModeMixed = document.getElementById("btn-mode-mixed");
+    const exitBtn = document.getElementById("exit-btn");
+
+    const progressLabel = document.getElementById("progress-label");
+    const masteredLabel = document.getElementById("mastered-label");
+    const scoreLabel = document.getElementById("score-label");
+    const streakLabel = document.getElementById("streak-label");
+    const progressBar = document.getElementById("progress-bar");
+
+    const questionCard = document.getElementById("question-card");
+    const typeBadge = document.getElementById("type-badge");
+    const moduleBadge = document.getElementById("module-badge");
+    const reviewBadge = document.getElementById("review-badge");
+    const questionText = document.getElementById("question-text");
+
+    const mcContainer = document.getElementById("mc-container");
+    const tfContainer = document.getElementById("tf-container");
+    const idForm = document.getElementById("id-form");
+    const idInput = document.getElementById("id-input");
+    const idSubmit = document.getElementById("id-submit");
+    const idValidation = document.getElementById("id-validation");
+    const idCorrectReveal = document.getElementById("id-correct-reveal");
+    const idCorrectValue = document.getElementById("id-correct-value");
+
+    const feedbackCard = document.getElementById("feedback-card");
+    const feedbackIcon = document.getElementById("feedback-icon");
+    const feedbackTitle = document.getElementById("feedback-title");
+    const requeuePill = document.getElementById("requeue-pill");
+    const typoNotice = document.getElementById("typo-notice");
+    const wrongBreakdown = document.getElementById("wrong-breakdown");
+    const wrongExplanationText = document.getElementById("wrong-explanation-text");
+    const correctExplanationText = document.getElementById("correct-explanation-text");
+    const overrideCorrectBtn = document.getElementById("override-correct-btn");
+
+    const shortcutHint = document.getElementById("shortcut-hint");
+    const nextBtn = document.getElementById("next-btn");
+
+    const summaryPill = document.getElementById("summary-pill");
+    const summaryAccuracy = document.getElementById("summary-accuracy");
+    const summaryScore = document.getElementById("summary-score");
+    const summaryStreak = document.getElementById("summary-streak");
+    const summaryTotalCards = document.getElementById("summary-total-cards");
+
+    const statsGrid = document.getElementById("stats-grid");
+    const statMcCard = document.getElementById("stat-mc-card");
+    const statTfCard = document.getElementById("stat-tf-card");
+    const statIdCard = document.getElementById("stat-id-card");
+    const statMcFrac = document.getElementById("stat-mc-frac");
+    const statMcPct = document.getElementById("stat-mc-pct");
+    const statMcBar = document.getElementById("stat-mc-bar");
+    const statTfFrac = document.getElementById("stat-tf-frac");
+    const statTfPct = document.getElementById("stat-tf-pct");
+    const statTfBar = document.getElementById("stat-tf-bar");
+    const statIdFrac = document.getElementById("stat-id-frac");
+    const statIdPct = document.getElementById("stat-id-pct");
+    const statIdBar = document.getElementById("stat-id-bar");
+
+    const perfectBanner = document.getElementById("perfect-banner");
+    const missedSection = document.getElementById("missed-section");
+    const missedCount = document.getElementById("missed-count");
+    const missedList = document.getElementById("missed-list");
+
+    const retryMissedBtn = document.getElementById("retry-missed-btn");
+    const restartBtn = document.getElementById("restart-btn");
+    const homeBtn = document.getElementById("home-btn");
+
+    // ==================== HELPERS ====================
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function normalizeAnswer(str) {
+      return String(str || "")
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, " ");
+    }
+
+    function normalizeForMatch(str) {
+      return String(str || "")
+        .trim()
+        .toLowerCase()
+        .replace(/[-–—]/g, " ")
+        .replace(/[.,!?;:'"()]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function levenshtein(a, b) {
+      const m = a.length;
+      const n = b.length;
+      if (m === 0) return n;
+      if (n === 0) return m;
+      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(
+            dp[i - 1][j] + 1,
+            dp[i][j - 1] + 1,
+            dp[i - 1][j - 1] + cost
+          );
+        }
+      }
+      return dp[m][n];
+    }
+
+    function evaluateIdentification(rawInput, acceptedAnswers) {
+      const normInput = normalizeForMatch(rawInput);
+      if (!normInput) {
+        return { isCorrect: false, matchType: "none" };
+      }
+
+      for (const acc of acceptedAnswers) {
+        if (normalizeForMatch(acc) === normInput) {
+          return { isCorrect: true, matchType: "exact" };
+        }
+      }
+
+      for (const acc of acceptedAnswers) {
+        const normAcc = normalizeForMatch(acc);
+        if (normAcc.length < 5) continue;
+        const dist = levenshtein(normInput, normAcc);
+        if (dist <= 1 || (normAcc.length >= 11 && dist <= 2)) {
+          return { isCorrect: true, matchType: "typo" };
+        }
+      }
+
+      return { isCorrect: false, matchType: "none" };
+    }
+
+    function getFilteredQuestions(filter, mode = "all") {
+      let list = filter === "all" ? questions.slice() : questions.filter((q) => q.module === filter);
+      if (mode === "mc" || mode === "id" || mode === "tf") {
+        list = list.filter((q) => q.type === mode);
+      }
+      return list;
+    }
+
+    function orderNonMixed(list) {
+      const typeOrder = { mc: 0, tf: 1, id: 2 };
+      return list.slice().sort((a, b) => {
+        if (typeOrder[a.type] !== typeOrder[b.type]) {
+          return typeOrder[a.type] - typeOrder[b.type];
+        }
+        return a.id - b.id;
+      });
+    }
+
+    function formatLabel(type) {
+      if (type === "mc") return "Multiple Choice";
+      if (type === "tf") return "True or False";
+      return "Identification";
+    }
+
+    function modeSummaryTitle(mode) {
+      if (mode === "mc") return "Pure Multiple Choice Complete";
+      if (mode === "id") return "Pure Identification Complete";
+      if (mode === "tf") return "Pure True or False Complete";
+      if (mode === "mixed") return "Mixed Mode Complete";
+      return "Ordered Mode Complete";
+    }
+
+    function showScreen(screenName) {
+      startScreen.classList.add("hidden");
+      startScreen.classList.remove("flex");
+      quizScreen.classList.add("hidden");
+      quizScreen.classList.remove("flex");
+      summaryScreen.classList.add("hidden");
+      summaryScreen.classList.remove("flex");
+
+      if (screenName === "start") {
+        startScreen.classList.remove("hidden");
+        startScreen.classList.add("flex");
+      } else if (screenName === "quiz") {
+        quizScreen.classList.remove("hidden");
+        quizScreen.classList.add("flex");
+      } else if (screenName === "summary") {
+        summaryScreen.classList.remove("hidden");
+        summaryScreen.classList.add("flex");
+      }
+    }
+
+    function updateFilterUI() {
+      filterButtons.forEach((btn) => {
+        const active = btn.dataset.filter === selectedFilter;
+        if (active) {
+          btn.classList.add("bg-white", "text-indigo-700", "shadow-sm", "dark:bg-[#1e293b]", "dark:text-indigo-300");
+          btn.classList.remove("text-slate-600", "dark:text-slate-300");
+        } else {
+          btn.classList.remove("bg-white", "text-indigo-700", "shadow-sm", "dark:bg-[#1e293b]", "dark:text-indigo-300");
+          btn.classList.add("text-slate-600", "dark:text-slate-300");
+        }
+      });
+
+      const list = getFilteredQuestions(selectedFilter, "all");
+      const mc = list.filter((q) => q.type === "mc").length;
+      const tf = list.filter((q) => q.type === "tf").length;
+      const id = list.filter((q) => q.type === "id").length;
+
+      scopeSummary.textContent = `${list.length} questions selected (${mc} MC, ${tf} T/F, ${id} ID)`;
+      mcCountBadge.textContent = `${mc} items`;
+      idCountBadge.textContent = `${id} items`;
+      tfCountBadge.textContent = `${tf} items`;
+      orderedCountBadge.textContent = `${list.length} items`;
+      mixedCountBadge.textContent = `${list.length} shuffled`;
+    }
+
+    // ==================== SESSION LIFECYCLE ====================
+    function startSession(mode, customList = null) {
+      sessionMode = mode;
+      const source = customList ? customList.slice() : getFilteredQuestions(selectedFilter, mode);
+      baseDeck = mode === "ordered" ? orderNonMixed(source) : shuffleArray(source);
+      queue = baseDeck.map((q) => ({ question: q, isReview: false }));
+
+      currentIndex = 0;
+      currentShuffledOptions = [];
+      streak = 0;
+      bestStreak = 0;
+      totalCardsAnswered = 0;
+      answered = false;
+      lastWrongContext = null;
+      firstAttemptResults.clear();
+      masteredIds.clear();
+      missedIds.clear();
+
+      showScreen("quiz");
+      renderCard();
+    }
+
+    function updateHud() {
+      const totalUnique = baseDeck.length;
+      const firstTryCorrect = Array.from(firstAttemptResults.values()).filter(Boolean).length;
+      const uniqueAttempted = firstAttemptResults.size;
+
+      progressLabel.textContent = `Question ${currentIndex + 1} of ${queue.length}`;
+      masteredLabel.textContent = `Mastered ${masteredIds.size} / ${totalUnique}`;
+      scoreLabel.textContent = `${firstTryCorrect} / ${uniqueAttempted}`;
+      streakLabel.textContent = String(streak);
+
+      const pct = totalUnique > 0 ? Math.round((masteredIds.size / totalUnique) * 100) : 0;
+      progressBar.style.width = `${pct}%`;
+    }
+
+    function renderCard() {
+      answered = false;
+      lastWrongContext = null;
+      const item = queue[currentIndex];
+      const q = item.question;
+
+      updateHud();
+
+      // Re-trigger card entrance animation
+      questionCard.classList.remove("animate-card-enter");
+      void questionCard.offsetWidth;
+      questionCard.classList.add("animate-card-enter");
+
+      typeBadge.textContent = formatLabel(q.type);
+      moduleBadge.textContent = q.module;
+      if (item.isReview) {
+        reviewBadge.classList.remove("hidden");
+        reviewBadge.classList.add("inline-flex");
+      } else {
+        reviewBadge.classList.add("hidden");
+        reviewBadge.classList.remove("inline-flex");
+      }
+
+      questionText.textContent = q.question;
+
+      // Reset containers
+      mcContainer.innerHTML = "";
+      mcContainer.classList.add("hidden");
+      mcContainer.classList.remove("flex");
+
+      tfContainer.innerHTML = "";
+      tfContainer.classList.add("hidden");
+      tfContainer.classList.remove("grid");
+
+      idForm.classList.add("hidden");
+      idForm.classList.remove("flex");
+      idInput.value = "";
+      idInput.disabled = false;
+      idInput.classList.remove(
+        "border-rose-500", "bg-rose-50", "dark:border-rose-400", "dark:bg-rose-950/40",
+        "border-emerald-500", "bg-emerald-50", "dark:border-emerald-400", "dark:bg-emerald-950/40"
+      );
+      idInput.classList.add("border-slate-200", "bg-slate-50", "dark:border-slate-600", "dark:bg-slate-900/70");
+      idSubmit.disabled = false;
+      idValidation.classList.add("hidden");
+      idCorrectReveal.classList.add("hidden");
+
+      feedbackCard.classList.add("hidden");
+      feedbackCard.classList.remove(
+        "flex",
+        "border-emerald-200", "bg-emerald-50/70", "dark:border-emerald-700/70", "dark:bg-emerald-950/40",
+        "border-rose-200", "bg-rose-50/70", "dark:border-rose-700/70", "dark:bg-rose-950/40"
+      );
+      typoNotice.classList.add("hidden");
+      wrongBreakdown.classList.add("hidden");
+      requeuePill.classList.add("hidden");
+      overrideCorrectBtn.classList.add("hidden");
+      overrideCorrectBtn.classList.remove("inline-flex");
+
+      nextBtn.classList.add("hidden");
+      nextBtn.disabled = true;
+
+      if (q.type === "mc") {
+        mcContainer.classList.remove("hidden");
+        mcContainer.classList.add("flex");
+        currentShuffledOptions = shuffleArray(q.options);
+        const letters = ["A", "B", "C", "D"];
+
+        currentShuffledOptions.forEach((opt, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.dataset.option = opt;
+          btn.className = "mc-opt-btn flex min-h-[48px] w-full items-center gap-3 rounded-xl border-2 border-slate-200 bg-white px-4 py-3 text-left text-sm font-medium text-slate-800 transition hover:border-indigo-400 hover:bg-indigo-50/40 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-100 dark:hover:border-indigo-400 dark:hover:bg-indigo-950/40 sm:text-base";
+
+          const keycap = document.createElement("span");
+          keycap.className = "font-mono-code inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-slate-300 bg-slate-100 text-xs font-bold text-slate-700 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-200";
+          keycap.textContent = letters[idx];
+
+          const label = document.createElement("span");
+          label.className = "min-w-0 flex-1 break-words";
+          label.textContent = opt;
+
+          btn.appendChild(keycap);
+          btn.appendChild(label);
+          btn.addEventListener("click", () => submitChoice(opt));
+          mcContainer.appendChild(btn);
+        });
+        shortcutHint.textContent = "Tap an option or press A–D";
+      } else if (q.type === "tf") {
+        currentShuffledOptions = q.options.slice();
+        tfContainer.classList.remove("hidden");
+        tfContainer.classList.add("grid");
+        q.options.forEach((opt) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.dataset.option = opt;
+          btn.className = "tf-opt-btn flex min-h-[56px] items-center justify-center gap-2.5 rounded-xl border-2 border-slate-200 bg-white px-4 py-4 text-base font-bold text-slate-800 transition hover:border-indigo-400 hover:bg-indigo-50/40 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-100 dark:hover:border-indigo-400 dark:hover:bg-indigo-950/40";
+
+          const keycap = document.createElement("span");
+          keycap.className = "font-mono-code inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-slate-300 bg-slate-100 text-xs font-bold text-slate-700 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-200";
+          keycap.textContent = opt === "True" ? "T" : "F";
+
+          const label = document.createElement("span");
+          label.textContent = opt;
+
+          btn.appendChild(keycap);
+          btn.appendChild(label);
+          btn.addEventListener("click", () => submitChoice(opt));
+          tfContainer.appendChild(btn);
+        });
+        shortcutHint.textContent = "Tap True/False or press T / F";
+      } else {
+        currentShuffledOptions = [];
+        idForm.classList.remove("hidden");
+        idForm.classList.add("flex");
+        shortcutHint.textContent = "Type your answer and press Enter";
+        setTimeout(() => idInput.focus(), 20);
+      }
+    }
+
+    function recordOutcome(q, isCorrect) {
+      totalCardsAnswered += 1;
+      const wasFirstAttempt = !firstAttemptResults.has(q.id);
+      if (wasFirstAttempt) {
+        firstAttemptResults.set(q.id, isCorrect);
+      }
+
+      if (isCorrect) {
+        masteredIds.add(q.id);
+        streak += 1;
+        if (streak > bestStreak) bestStreak = streak;
+        lastWrongContext = null;
+      } else {
+        const prevStreak = streak;
+        missedIds.add(q.id);
+        streak = 0;
+        const insertedItemRef = { question: q, isReview: true };
+        const insertIdx = Math.min(currentIndex + 4, queue.length);
+        queue.splice(insertIdx, 0, insertedItemRef);
+        lastWrongContext = {
+          qId: q.id,
+          prevStreak,
+          wasFirstAttempt,
+          insertedItemRef
+        };
+      }
+    }
+
+    function refreshNextButtonLabel() {
+      const isLast = currentIndex >= queue.length - 1;
+      nextBtn.textContent = isLast ? "View Summary →" : "Next Question →";
+      shortcutHint.textContent = isLast ? "Press Enter to view summary" : "Press Enter for next question";
+    }
+
+    function showFeedback(q, isCorrect, userChoice, isReview, matchType = "exact") {
+      feedbackCard.classList.remove("hidden");
+      feedbackCard.classList.add("flex");
+
+      if (isCorrect) {
+        feedbackCard.classList.add("border-emerald-200", "bg-emerald-50/70", "dark:border-emerald-700/70", "dark:bg-emerald-950/40");
+        feedbackIcon.className = "inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-xs font-bold text-white";
+        feedbackIcon.textContent = "✓";
+        feedbackTitle.className = "text-sm font-bold text-emerald-900 dark:text-emerald-200 sm:text-base";
+        feedbackTitle.textContent = isReview ? "Mastered on Review!" : "Correct!";
+        wrongBreakdown.classList.add("hidden");
+        requeuePill.classList.add("hidden");
+        overrideCorrectBtn.classList.add("hidden");
+        overrideCorrectBtn.classList.remove("inline-flex");
+
+        if (q.type === "id" && matchType === "typo") {
+          typoNotice.textContent = `Accepted (minor typo — canonical: ${q.answer})`;
+          typoNotice.classList.remove("hidden");
+        } else {
+          typoNotice.classList.add("hidden");
+        }
+      } else {
+        feedbackCard.classList.add("border-rose-200", "bg-rose-50/70", "dark:border-rose-700/70", "dark:bg-rose-950/40");
+        feedbackIcon.className = "inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-rose-600 text-xs font-bold text-white";
+        feedbackIcon.textContent = "✕";
+        feedbackTitle.className = "text-sm font-bold text-rose-900 dark:text-rose-200 sm:text-base";
+        feedbackTitle.textContent = "Incorrect — Review the Breakdown";
+
+        typoNotice.classList.add("hidden");
+        wrongBreakdown.classList.remove("hidden");
+        requeuePill.classList.remove("hidden");
+
+        if (q.type === "id") {
+          wrongExplanationText.textContent = q.wrongExplanations.default;
+          overrideCorrectBtn.classList.remove("hidden");
+          overrideCorrectBtn.classList.add("inline-flex");
+        } else {
+          overrideCorrectBtn.classList.add("hidden");
+          overrideCorrectBtn.classList.remove("inline-flex");
+          wrongExplanationText.textContent =
+            q.wrongExplanations[userChoice] ||
+            "That choice does not satisfy the scenario's technical requirements.";
+        }
+      }
+
+      correctExplanationText.textContent = q.correctExplanation;
+
+      nextBtn.classList.remove("hidden");
+      nextBtn.disabled = false;
+      refreshNextButtonLabel();
+    }
+
+    function submitChoice(userChoice) {
+      if (answered) return;
+      answered = true;
+
+      const item = queue[currentIndex];
+      const q = item.question;
+      const isCorrect = userChoice === q.answer;
+
+      const btns = q.type === "mc"
+        ? Array.from(mcContainer.querySelectorAll("button"))
+        : Array.from(tfContainer.querySelectorAll("button"));
+
+      btns.forEach((btn) => {
+        btn.disabled = true;
+        btn.classList.remove("hover:border-indigo-400", "hover:bg-indigo-50/40", "dark:hover:border-indigo-400", "dark:hover:bg-indigo-950/40");
+        const opt = btn.dataset.option;
+
+        if (opt === q.answer) {
+          btn.classList.remove("border-slate-200", "bg-white", "dark:border-slate-700", "dark:bg-slate-800/70");
+          btn.classList.add("border-emerald-500", "bg-emerald-50", "text-emerald-950", "dark:border-emerald-400", "dark:bg-emerald-950/50", "dark:text-emerald-100");
+        } else if (opt === userChoice && !isCorrect) {
+          btn.classList.remove("border-slate-200", "bg-white", "dark:border-slate-700", "dark:bg-slate-800/70");
+          btn.classList.add("border-rose-500", "bg-rose-50", "text-rose-950", "dark:border-rose-400", "dark:bg-rose-950/50", "dark:text-rose-100");
+        } else {
+          btn.classList.add("opacity-55");
+        }
+      });
+
+      recordOutcome(q, isCorrect);
+      updateHud();
+      showFeedback(q, isCorrect, userChoice, item.isReview, "exact");
+    }
+
+    function submitIdentification() {
+      if (answered) return;
+      const raw = idInput.value;
+      const normalized = normalizeAnswer(raw);
+
+      if (!normalized) {
+        idValidation.classList.remove("hidden");
+        idInput.focus();
+        return;
+      }
+
+      idValidation.classList.add("hidden");
+      answered = true;
+      idInput.disabled = true;
+      idSubmit.disabled = true;
+      idInput.blur();
+
+      const item = queue[currentIndex];
+      const q = item.question;
+      const evalResult = evaluateIdentification(raw, q.acceptedAnswers);
+
+      idInput.classList.remove("border-slate-200", "bg-slate-50", "dark:border-slate-600", "dark:bg-slate-900/70");
+      if (evalResult.isCorrect) {
+        idInput.classList.add("border-emerald-500", "bg-emerald-50", "dark:border-emerald-400", "dark:bg-emerald-950/40");
+      } else {
+        idInput.classList.add("border-rose-500", "bg-rose-50", "dark:border-rose-400", "dark:bg-rose-950/40");
+        idCorrectValue.textContent = q.answer;
+        idCorrectReveal.classList.remove("hidden");
+      }
+
+      recordOutcome(q, evalResult.isCorrect);
+      updateHud();
+      showFeedback(q, evalResult.isCorrect, raw, item.isReview, evalResult.matchType);
+    }
+
+    function overrideMarkAsCorrect() {
+      if (!answered || !lastWrongContext) return;
+      const { qId, prevStreak, wasFirstAttempt, insertedItemRef } = lastWrongContext;
+
+      const idx = queue.indexOf(insertedItemRef);
+      if (idx !== -1) {
+        queue.splice(idx, 1);
+      }
+
+      masteredIds.add(qId);
+      if (wasFirstAttempt) {
+        firstAttemptResults.set(qId, true);
+        missedIds.delete(qId);
+      }
+      streak = prevStreak + 1;
+      if (streak > bestStreak) bestStreak = streak;
+      lastWrongContext = null;
+
+      idInput.classList.remove("border-rose-500", "bg-rose-50", "dark:border-rose-400", "dark:bg-rose-950/40");
+      idInput.classList.add("border-emerald-500", "bg-emerald-50", "dark:border-emerald-400", "dark:bg-emerald-950/40");
+      idCorrectReveal.classList.add("hidden");
+
+      feedbackCard.classList.remove("border-rose-200", "bg-rose-50/70", "dark:border-rose-700/70", "dark:bg-rose-950/40");
+      feedbackCard.classList.add("border-emerald-200", "bg-emerald-50/70", "dark:border-emerald-700/70", "dark:bg-emerald-950/40");
+      feedbackIcon.className = "inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-xs font-bold text-white";
+      feedbackIcon.textContent = "✓";
+      feedbackTitle.className = "text-sm font-bold text-emerald-900 dark:text-emerald-200 sm:text-base";
+      feedbackTitle.textContent = "Marked as Correct";
+
+      wrongBreakdown.classList.add("hidden");
+      requeuePill.classList.add("hidden");
+      overrideCorrectBtn.classList.add("hidden");
+      overrideCorrectBtn.classList.remove("inline-flex");
+
+      updateHud();
+      refreshNextButtonLabel();
+    }
+
+    function nextQuestion() {
+      if (!answered) return;
+      if (currentIndex < queue.length - 1) {
+        currentIndex += 1;
+        renderCard();
+      } else {
+        renderSummary();
+      }
+    }
+
+    function renderTypeStat(type, cardEl, fracEl, pctEl, barEl) {
+      const subset = baseDeck.filter((q) => q.type === type);
+      const total = subset.length;
+      if (total === 0) {
+        cardEl.classList.add("hidden");
+        return false;
+      }
+      cardEl.classList.remove("hidden");
+      const correct = subset.filter((q) => firstAttemptResults.get(q.id) === true).length;
+      const pct = Math.round((correct / total) * 100);
+      fracEl.textContent = `${correct}/${total}`;
+      pctEl.textContent = `${pct}%`;
+      barEl.style.width = `${pct}%`;
+      return true;
+    }
+
+    function renderSummary() {
+      showScreen("summary");
+
+      const totalUnique = baseDeck.length;
+      const firstTryCorrect = Array.from(firstAttemptResults.values()).filter(Boolean).length;
+      const accuracy = totalUnique > 0 ? Math.round((firstTryCorrect / totalUnique) * 100) : 0;
+
+      summaryPill.textContent = modeSummaryTitle(sessionMode);
+      summaryAccuracy.textContent = `${accuracy}%`;
+      summaryScore.textContent = `${firstTryCorrect} / ${totalUnique}`;
+      summaryStreak.textContent = String(bestStreak);
+      summaryTotalCards.textContent = String(totalCardsAnswered);
+
+      const visibleCount = [
+        renderTypeStat("mc", statMcCard, statMcFrac, statMcPct, statMcBar),
+        renderTypeStat("tf", statTfCard, statTfFrac, statTfPct, statTfBar),
+        renderTypeStat("id", statIdCard, statIdFrac, statIdPct, statIdBar)
+      ].filter(Boolean).length;
+
+      statsGrid.classList.remove("sm:grid-cols-3", "sm:grid-cols-2", "sm:grid-cols-1");
+      statsGrid.classList.add(
+        visibleCount === 1 ? "sm:grid-cols-1" : visibleCount === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"
+      );
+
+      missedList.innerHTML = "";
+      if (missedIds.size === 0) {
+        perfectBanner.classList.remove("hidden");
+        missedSection.classList.add("hidden");
+        retryMissedBtn.classList.add("hidden");
+      } else {
+        perfectBanner.classList.add("hidden");
+        missedSection.classList.remove("hidden");
+        retryMissedBtn.classList.remove("hidden");
+        missedCount.textContent = String(missedIds.size);
+        retryMissedBtn.textContent = `Retry Missed Questions (${missedIds.size})`;
+
+        baseDeck
+          .filter((q) => missedIds.has(q.id))
+          .forEach((q) => {
+            const li = document.createElement("li");
+            li.className = "rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-900/60";
+
+            const meta = document.createElement("p");
+            meta.className = "text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400";
+            meta.textContent = `${formatLabel(q.type)} · ${q.module}`;
+
+            const stem = document.createElement("p");
+            stem.className = "mt-1 break-words font-medium text-slate-800 dark:text-slate-100";
+            stem.textContent = q.question;
+
+            const ans = document.createElement("p");
+            ans.className = "mt-1 text-xs font-bold text-emerald-700 dark:text-emerald-300";
+            ans.textContent = `Answer: ${q.answer}`;
+
+            li.appendChild(meta);
+            li.appendChild(stem);
+            li.appendChild(ans);
+            missedList.appendChild(li);
+          });
+      }
+    }
+
+    // ==================== EVENT LISTENERS ====================
+    navHomeBtn.addEventListener("click", () => {
+      showScreen("start");
+    });
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedFilter = btn.dataset.filter;
+        updateFilterUI();
+      });
+    });
+
+    btnModeMc.addEventListener("click", () => startSession("mc"));
+    btnModeId.addEventListener("click", () => startSession("id"));
+    btnModeTf.addEventListener("click", () => startSession("tf"));
+    btnModeOrdered.addEventListener("click", () => startSession("ordered"));
+    btnModeMixed.addEventListener("click", () => startSession("mixed"));
+
+    exitBtn.addEventListener("click", () => {
+      showScreen("start");
+    });
+
+    idForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!answered) {
+        submitIdentification();
+      }
+    });
+
+    overrideCorrectBtn.addEventListener("click", overrideMarkAsCorrect);
+    nextBtn.addEventListener("click", nextQuestion);
+
+    retryMissedBtn.addEventListener("click", () => {
+      const missedListItems = baseDeck.filter((q) => missedIds.has(q.id));
+      if (missedListItems.length > 0) {
+        startSession(sessionMode, missedListItems);
+      }
+    });
+
+    restartBtn.addEventListener("click", () => {
+      startSession(sessionMode, baseDeck);
+    });
+
+    homeBtn.addEventListener("click", () => {
+      showScreen("start");
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (quizScreen.classList.contains("hidden")) return;
+
+      const item = queue[currentIndex];
+      if (!item) return;
+      const q = item.question;
+
+      if (answered) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          nextQuestion();
+        }
+        return;
+      }
+
+      if (q.type === "mc") {
+        const lower = e.key.toLowerCase();
+        const letterIdx = ["a", "b", "c", "d"].indexOf(lower);
+        const numIdx = ["1", "2", "3", "4"].indexOf(e.key);
+        const idx = letterIdx !== -1 ? letterIdx : numIdx;
+        if (idx !== -1 && currentShuffledOptions[idx] !== undefined) {
+          e.preventDefault();
+          submitChoice(currentShuffledOptions[idx]);
+        }
+      } else if (q.type === "tf") {
+        const key = e.key.toLowerCase();
+        if (key === "t" || key === "1") {
+          e.preventDefault();
+          submitChoice("True");
+        } else if (key === "f" || key === "2") {
+          e.preventDefault();
+          submitChoice("False");
+        }
+      }
+    });
+
+    // Initialize Theme & Filter UI
+    initTheme();
+    updateFilterUI();
+  </script>
+</body>
+</html>
